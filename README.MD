@@ -15,7 +15,7 @@ A multi-threaded HTTP/1.1 caching proxy server in C++17 with an in-memory LFU/TT
 
 ## Project Structure
 
-- `ox.cpp` — Proxy server entry point (`main`), socket setup, `handle_client`, request parsing, forwarding, and `CONNECT` tunneling.
+- `main.cpp` — Proxy server entry point (`main`), socket setup, `handle_client`, request parsing, forwarding, and `CONNECT` tunneling.
 - `Cache.hpp` / `Cache.cpp` — Thread-safe `Cache` class managing the in-memory queue (`Find_in_Queue`, `add_to_queue`, `TTL_Check`, `update_cache`) and JSON log (`Find_in_Log`, `write_to_log`).
 - `HTTP_cache.hpp` / `HTTP_cache.cpp` — `HTTP_cache` and `HeaderEntry` classes, header conflict validation, TTL helpers, JSON serialization, and unit tests (`HTTP_CACHE_RUN_TESTS`).
 
