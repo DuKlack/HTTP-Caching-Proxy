@@ -45,7 +45,7 @@ curl -H "Accept-Encoding: identity" -x http://localhost:8080 http://httpforever.
 # Cache-Control max-age & POST forwarding
 curl -x http://localhost:8080 "http://httpbin.org/response-headers?Cache-Control=max-age%3D60"
 curl -x http://localhost:8080 -X POST -d '{"test":1}' -H "Content-Type: application/json" http://httpbin.org/post
-'''
+```
 
 ## `Cache.log` JSON Format
 
