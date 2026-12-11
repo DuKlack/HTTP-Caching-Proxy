@@ -10,7 +10,6 @@ A multi-threaded HTTP/1.1 caching proxy server in C++17 with an in-memory LFU/TT
   - Persistent JSON cache log (`Cache.log`) with automatic deduplication and expired-entry pruning.
   - Honors `Cache-Control` directives (`no-store`, `no-cache`, `private`, and `max-age`).
 - **Header Validation**: Normalizes header keys to lowercase and rejects duplicate singleton headers or mutually exclusive header combinations (e.g., `Content-Length` with `Transfer-Encoding: chunked`).
-- **HTTPS `CONNECT` Tunneling**: Bidirectional `poll`-based TCP tunneling for HTTPS traffic.
 - **Request Body & Keep-Alive Handling**: Reads `Content-Length` request bodies, rewrites `http://` proxy targets to origin-form, and forces `Connection: close` on upstream requests.
 
 ## Project Structure
@@ -46,10 +45,7 @@ curl -H "Accept-Encoding: identity" -x http://localhost:8080 http://httpforever.
 # Cache-Control max-age & POST forwarding
 curl -x http://localhost:8080 "http://httpbin.org/response-headers?Cache-Control=max-age%3D60"
 curl -x http://localhost:8080 -X POST -d '{"test":1}' -H "Content-Type: application/json" http://httpbin.org/post
-
-# HTTPS CONNECT tunnel
-curl -x http://localhost:8080 https://example.com
-```
+'''
 
 ## `Cache.log` JSON Format
 
